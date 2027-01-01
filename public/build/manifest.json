@@ -1,0 +1,13 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-CYcm05hq.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/pos.js": {
+    "file": "assets/pos-pCwkhOEU.js",
+    "name": "pos",
+    "src": "resources/js/pos.js",
+    "isEntry": true
+  }
+}

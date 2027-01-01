@@ -1,0 +1,31 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+# Aset hasil `npm run build` sengaja ikut repo agar bisa jalan
+# tanpa Node (mis. di Termux). Bangun ulang bila mengubah CSS/JS.
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Screenshot PNG asli; yang ikut repo versi SVG-nya.
+docs/screenshots/*.png
