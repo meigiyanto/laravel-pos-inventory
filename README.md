@@ -1,5 +1,7 @@
 # POS Inventaris UMKM
 
+[![Tests](https://github.com/meigiyanto/laravel-pos-inventory/actions/workflows/tests.yml/badge.svg)](https://github.com/meigiyanto/laravel-pos-inventory/actions/workflows/tests.yml)
+
 Aplikasi kasir (POS) dan inventaris untuk UMKM dengan banyak cabang:
 checkout cepat, stok per cabang berkurang otomatis, shift kasir dengan
 rekonsiliasi kas, struk yang bisa dicetak, dan laporan penjualan.
@@ -129,6 +131,10 @@ GRANT ALL PRIVILEGES ON pos_inventaris_test.* TO 'pos'@'127.0.0.1';
 ```bash
 php artisan test
 ```
+
+CI GitHub Actions (`.github/workflows/tests.yml`) menjalankan build
+Tailwind dan seluruh test ini otomatis setiap push ke `main` dan setiap
+pull request, di PHP 8.4 + MariaDB 13.1.
 
 Terakhir terverifikasi: **23 test lulus (133 assertion)** di PHP 8.4.28 +
 MariaDB 13.1.2, mencakup antara lain: checkout mengurangi stok cabang yang
