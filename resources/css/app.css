@@ -198,10 +198,20 @@
 }
 
 @media print {
+    @page { margin: 4mm; }
     body { background: #fff; }
     .sidebar, .topbar, .no-print { display: none !important; }
     .content { padding: 0; }
-    .receipt { border: none; border-radius: 0; max-width: 100%; }
+    /* Lebar struk thermal 80mm; di kertas 58mm mengikuti lebar kertas.
+       Padding kecil supaya nama produk tidak terlalu banyak terlipat. */
+    .receipt {
+        border: none;
+        border-radius: 0;
+        max-width: 80mm;
+        padding: 2mm;
+        font-size: 12px;
+    }
+    .receipt .head .store { font-size: 16px; }
 }
 @media (max-width: 960px) {
     .pos-grid { grid-template-columns: 1fr; }
