@@ -1,0 +1,78 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHP 8.4 + MariaDB 13
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        # Tag dipin ke seri 13.1 (13.1.2) sesuai stack proyek;
+        # jangan pakai latest agar tidak pindah seri diam-diam.
+        image: mariadb:13.1
+        env:
+          MARIADB_DATABASE: pos_inventaris_test
+          MARIADB_USER: pos
+          MARIADB_PASSWORD: pos
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, curl, zip, bcmath, intl, pdo_mysql, gd
+          coverage: none
+          tools: composer:v2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependensi PHP
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Build aset Tailwind CSS 3
+        run: |
+          npm ci
+          npm run build
+
+      - name: Siapkan .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Tampilkan versi stack
+        run: |
+          php -v | head -1
+          php artisan --version
+
+      # phpunit.xml sudah mengarah ke database pos_inventaris_test
+      # dengan user pos/pos, sama seperti service MariaDB di atas.
+      - name: Jalankan test
+        run: php artisan test
